@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Step Resume Optimizer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 25%, #16213e 50%, #0f0f23 100%);
+            background-attachment: fixed;
+            position: relative;
+        }
+        
+        /* Added subtle animated background pattern */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(120, 119, 198, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(255, 119, 198, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(119, 198, 255, 0.05) 0%, transparent 50%);
+            animation: backgroundShift 20s ease-in-out infinite;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        @keyframes backgroundShift {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.1); }
+        }
+        
+        .animate-spin-fast {
+            animation: spin 0.75s linear infinite;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Enhanced container shadow with multiple layers */
+        .container-shadow {
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.5),
+                0 15px 35px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Modern input styling with enhanced focus states */
+        .modern-input {
+            background: linear-gradient(145deg, #2a2d47, #1e1e2e);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .modern-input:focus {
+            border-color: #8b5cf6;
+            box-shadow: 
+                inset 0 2px 4px rgba(0, 0, 0, 0.3),
+                0 0 0 3px rgba(139, 92, 246, 0.2),
+                0 0 20px rgba(139, 92, 246, 0.3);
+            transform: translateY(-1px);
+        }
+        
+        /* Green glow effect for checked inputs */
+        .input-checked {
+            border-color: #10b981 !important;
+            box-shadow: 
+                inset 0 2px 4px rgba(0, 0, 0, 0.3),
+                0 0 0 3px rgba(16, 185, 129, 0.3),
+                0 0 25px rgba(16, 185, 129, 0.4) !important;
+            animation: greenGlow 0.5s ease-out;
+        }
+        
+        @keyframes greenGlow {
+            0% { box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3); }
+            50% { box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3), 0 0 0 5px rgba(16, 185, 129, 0.4), 0 0 30px rgba(16, 185, 129, 0.6); }
+            100% { box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3), 0 0 0 3px rgba(16, 185, 129, 0.3), 0 0 25px rgba(16, 185, 129, 0.4); }
+        }
+        
+        /* Modern gradient buttons with enhanced animations */
+        .btn-primary {
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 50%, #6d28d9 100%);
+            box-shadow: 0 8px 25px rgba(139, 92, 246, 0.4);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(139, 92, 246, 0.6);
+        }
+        
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #4b5563 0%, #374151 50%, #1f2937 100%);
+            box-shadow: 0 6px 20px rgba(75, 85, 99, 0.3);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .btn-secondary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 25px rgba(75, 85, 99, 0.4);
+            background: linear-gradient(135deg, #6b7280 0%, #4b5563 50%, #374151 100%);
+        }
+        
+        /* Check button styling */
+        .check-btn {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .check-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+        }
+        
+        .check-btn:active {
+            transform: scale(0.95);
+        }
+        
+        /* Custom scrollbar for dark theme */
+        textarea::-webkit-scrollbar {
+            width: 8px;
+        }
+        textarea::-webkit-scrollbar-track {
+            background: #1f2937;
+            border-radius: 4px;
+        }
+        textarea::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #6b7280, #4b5563);
+            border-radius: 4px;
+            border: 1px solid #374151;
+        }
+        textarea::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #9ca3af, #6b7280);
+        }
+        
+        .page {
+            display: none;
+        }
+        .page.active {
+            display: block;
+        }
+        
+        /* Enhanced typography and spacing */
+        .section-card {
+            background: linear-gradient(145deg, #1e293b, #0f172a);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Next Button specific styling for the bar effect */
+        .btn-next {
+            background-color: #4b5563; /* Initial grey color */
+            transition: background-color 0.3s, background-image 0.5s;
+        }
+
+        .btn-next.step-1-complete {
+            background: linear-gradient(to right, #8b5cf6 50%, #4b5563 50%);
+        }
+
+        .btn-next.step-2-complete {
+            background: linear-gradient(to right, #8b5cf6 100%, transparent 0%);
+        }
+
+        .btn-next-page2 {
+            background-color: #4b5563; /* Initial grey color */
+            transition: all 0.5s;
+        }
+
+        .btn-next-page2.active {
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 50%, #6d28d9 100%);
+            box-shadow: 0 8px 25px rgba(139, 92, 246, 0.4);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 md:p-6 text-gray-100">
+
+<div class="w-full max-w-6xl bg-slate-800/80 rounded-3xl p-6 md:p-12 container-shadow backdrop-blur-xl">
+
+    <header class="text-center mb-12">
+        <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 mb-4 tracking-tight">
+            Resume Optimizer
+        </h1>
+        <p class="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
+            Transform your resume with AI-powered optimization tailored to any job description
+        </p>
+    </header>
+
+    <main>
+        <!-- Page 1: Inputs -->
+        <div id="page-1" class="page active">
+            <h2 class="text-2xl md:text-3xl font-bold mb-8 text-center text-gray-100">Step 1: Provide Your Information</h2>
+            <div id="message-box-1" class="hidden text-sm p-4 rounded-xl text-center mb-6 transition-all duration-300"></div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Added input containers with check buttons -->
+                <div class="space-y-6">
+                    <label for="job-description-1" class="block text-lg font-semibold text-gray-200 mb-3">Job Description</label>
+                    <div class="relative">
+                        <textarea id="job-description-1" rows="12" class="modern-input w-full p-4 rounded-xl text-gray-200 resize-none" placeholder="Paste the complete job description here..."></textarea>
+                        <button id="check-job-desc" class="check-btn absolute top-3 right-3 px-3 py-1.5 text-white text-sm font-medium rounded-lg">
+                            ✓ Check
+                        </button>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <label for="latex-resume-1" class="block text-lg font-semibold text-gray-200 mb-3">Your LaTeX Resume</label>
+                    <div class="relative">
+                        <textarea id="latex-resume-1" rows="12" class="modern-input w-full p-4 rounded-xl text-gray-200 resize-none" placeholder="Paste your complete LaTeX resume code here..."></textarea>
+                        <button id="check-latex" class="check-btn absolute top-3 right-3 px-3 py-1.5 text-white text-sm font-medium rounded-lg">
+                            ✓ Check
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="flex justify-center mt-10">
+                <button id="next-1-button" class="btn-next flex items-center space-x-3 px-10 py-4 text-white font-bold rounded-full focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed">
+                    <span id="button-text-1">Continue to Next Step</span>
+                    <svg id="loading-spinner-1" class="hidden animate-spin-fast h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Page 2: Edit Sections -->
+        <div id="page-2" class="page">
+            <h2 class="text-2xl md:text-3xl font-bold mb-8 text-center text-gray-100">Step 2: Review & Edit Sections</h2>
+            <div id="message-box-2" class="hidden text-sm p-4 rounded-xl text-center mb-6 transition-all duration-300"></div>
+            <div id="extracted-sections-container" class="space-y-8">
+                <!-- Sections will be dynamically added here -->
+            </div>
+            <div class="flex flex-col sm:flex-row justify-center items-center mt-10 space-y-4 sm:space-y-0 sm:space-x-6">
+                <button id="back-2-button" class="btn-secondary px-8 py-3 text-white font-semibold rounded-full focus:outline-none focus:ring-2 focus:ring-gray-400">
+                    ← Previous Step
+                </button>
+                <button id="next-2-button" class="btn-next-page2 flex items-center space-x-3 px-10 py-4 text-white font-bold rounded-full focus:outline-none focus:ring-4 focus:ring-purple-300 disabled:opacity-50 disabled:cursor-not-allowed">
+                    <span id="button-text-2">Optimize Content</span>
+                    <svg id="loading-spinner-2" class="hidden animate-spin-fast h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Page 3: Review Optimized Content -->
+        <div id="page-3" class="page">
+            <h2 class="text-2xl md:text-3xl font-bold mb-8 text-center text-gray-100">Step 3: Review Optimized Content</h2>
+            <div id="message-box-3" class="hidden text-sm p-4 rounded-xl text-center mb-6 transition-all duration-300"></div>
+            <div class="section-card p-8 rounded-2xl">
+                <label for="optimized-content" class="block text-lg font-semibold text-gray-200 mb-4">AI-Optimized Content</label>
+                <div class="relative">
+                    <textarea id="optimized-content" rows="15" class="modern-input w-full p-4 rounded-xl text-gray-200 resize-none" readonly></textarea>
+                    <button id="check-optimized-content" class="check-btn absolute top-3 right-3 px-3 py-1.5 text-white text-sm font-medium rounded-lg">
+                        ✓ Check
+                    </button>
+                </div>
+            </div>
+            <div class="flex flex-col sm:flex-row justify-center items-center mt-10 space-y-4 sm:space-y-0 sm:space-x-6">
+                <button id="back-3-button" class="btn-secondary px-8 py-3 text-white font-semibold rounded-full focus:outline-none focus:ring-2 focus:ring-gray-400">
+                    ← Previous Step
+                </button>
+                <button id="next-3-button" class="btn-primary flex items-center space-x-3 px-10 py-4 text-white font-bold rounded-full focus:outline-none focus:ring-4 focus:ring-purple-300 disabled:opacity-50 disabled:cursor-not-allowed">
+                    <span id="button-text-3">Generate Final Resume</span>
+                    <svg id="loading-spinner-3" class="hidden animate-spin-fast h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Page 4: Final Output -->
+        <div id="page-4" class="page">
+            <h2 class="text-2xl md:text-3xl font-bold mb-8 text-center text-gray-100">Step 4: Your Optimized Resume</h2>
+            <div id="message-box-4" class="hidden text-sm p-4 rounded-xl text-center mb-6 transition-all duration-300"></div>
+            <div class="section-card p-8 rounded-2xl">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 space-y-2 sm:space-y-0">
+                    <label for="final-resume" class="block text-lg font-semibold text-gray-200">Final LaTeX Code</label>
+                    <button id="copy-button" class="btn-primary px-6 py-2 text-white font-medium rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-400">
+                        📋 Copy Code
+                    </button>
+                </div>
+                <textarea id="final-resume" rows="15" class="modern-input w-full p-4 rounded-xl text-gray-200 resize-none" readonly></textarea>
+            </div>
+            <div class="flex justify-center mt-10">
+                <button id="back-4-button" class="btn-secondary px-8 py-3 text-white font-semibold rounded-full focus:outline-none focus:ring-2 focus:ring-gray-400">
+                    🔄 Start Over
+                </button>
+            </div>
+        </div>
+    </main>
+
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // API Configuration
+        const API_KEY = "AIzaSyAEssUVnHorN5FHfKgtb7-Qf9nVD15MOfQ"; 
+        const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${API_KEY}`;
+        
+        // State variables
+        let currentPage = 1;
+        let originalLatexCode = '';
+        const sectionsToOptimize = ["Projects", "Experience", "Achievements", "Skills"];
+        const inputStatus = { jobDesc: false, latex: false };
+        let sectionStatus = {}; // Tracks checked status for dynamically created sections
+        
+        // UI Elements
+        const pages = {
+            1: document.getElementById('page-1'),
+            2: document.getElementById('page-2'),
+            3: document.getElementById('page-3'),
+            4: document.getElementById('page-4')
+        };
+        const messageBoxes = {
+            1: document.getElementById('message-box-1'),
+            2: document.getElementById('message-box-2'),
+            3: document.getElementById('message-box-3'),
+            4: document.getElementById('message-box-4')
+        };
+        const jobDescEl = document.getElementById('job-description-1');
+        const latexResumeEl = document.getElementById('latex-resume-1');
+        const next1Btn = document.getElementById('next-1-button');
+        const next2Btn = document.getElementById('next-2-button');
+        const back2Btn = document.getElementById('back-2-button');
+        const next3Btn = document.getElementById('next-3-button');
+        const back3Btn = document.getElementById('back-3-button');
+        const back4Btn = document.getElementById('back-4-button');
+        const extractedSectionsContainer = document.getElementById('extracted-sections-container');
+        const optimizedContentEl = document.getElementById('optimized-content');
+        const checkOptimizedBtn = document.getElementById('check-optimized-content');
+        const finalResumeEl = document.getElementById('final-resume');
+        const copyBtn = document.getElementById('copy-button');
+
+        const checkJobDescBtn = document.getElementById('check-job-desc');
+        const checkLatexBtn = document.getElementById('check-latex');
+
+        // Function to update the Next button's visual state and functionality
+        const updateNextButtonState1 = () => {
+            const isJobDescFilled = jobDescEl.value.trim() !== '';
+            const isLatexFilled = latexResumeEl.value.trim() !== '';
+
+            // Disable the button initially
+            next1Btn.disabled = true;
+            next1Btn.classList.remove('step-1-complete', 'step-2-complete');
+            next1Btn.classList.add('btn-secondary');
+
+            if (inputStatus.jobDesc || inputStatus.latex) {
+                next1Btn.classList.add('step-1-complete');
+                next1Btn.classList.remove('btn-secondary');
+            }
+            
+            if (inputStatus.jobDesc && inputStatus.latex) {
+                next1Btn.classList.add('step-2-complete', 'btn-primary');
+                next1Btn.classList.remove('btn-secondary');
+                next1Btn.disabled = false;
+            }
+        };
+
+        // Function to update the Next button's state on Page 2
+        const updateNextButtonState2 = () => {
+            const sectionNames = Object.keys(sectionStatus);
+            if (sectionNames.length === 0) {
+                next2Btn.disabled = true;
+                next2Btn.style.background = '#4b5563';
+                return;
+            }
+
+            const checkedCount = sectionNames.filter(name => sectionStatus[name]).length;
+            const totalCount = sectionNames.length;
+            const progress = (checkedCount / totalCount) * 100;
+            
+            const gradientColors = `linear-gradient(to right, #8b5cf6 ${progress}%, #4b5563 ${progress}%)`;
+            next2Btn.style.background = gradientColors;
+
+            next2Btn.disabled = (checkedCount !== totalCount);
+            if (next2Btn.disabled) {
+                 next2Btn.classList.remove('btn-primary');
+                 next2Btn.classList.add('btn-secondary');
+            } else {
+                 next2Btn.classList.add('btn-primary');
+                 next2Btn.classList.remove('btn-secondary');
+            }
+        };
+
+        // Add event listeners for the check buttons on Page 1
+        checkJobDescBtn.addEventListener('click', () => {
+            if (jobDescEl.value.trim()) {
+                inputStatus.jobDesc = true;
+                jobDescEl.classList.add('input-checked');
+            }
+            updateNextButtonState1();
+        });
+
+        checkLatexBtn.addEventListener('click', () => {
+            if (latexResumeEl.value.trim()) {
+                inputStatus.latex = true;
+                latexResumeEl.classList.add('input-checked');
+            }
+            updateNextButtonState1();
+        });
+
+        // Add input listeners to auto-update button state on Page 1
+        jobDescEl.addEventListener('input', () => {
+            if (jobDescEl.value.trim() === '') {
+                inputStatus.jobDesc = false;
+                jobDescEl.classList.remove('input-checked');
+            }
+            updateNextButtonState1();
+        });
+        
+        latexResumeEl.addEventListener('input', () => {
+            if (latexResumeEl.value.trim() === '') {
+                inputStatus.latex = false;
+                latexResumeEl.classList.remove('input-checked');
+            }
+            updateNextButtonState1();
+        });
+
+
+        // Page navigation function
+        const navigateToPage = (pageNumber) => {
+            for (const key in pages) {
+                if (pages.hasOwnProperty(key)) {
+                    pages[key].classList.remove('active');
+                }
+            }
+            pages[pageNumber].classList.add('active');
+            currentPage = pageNumber;
+        };
+
+        // Utility function to show messages
+        const showMessage = (box, message, type = 'info') => {
+            box.textContent = message;
+            box.className = `block text-sm p-4 rounded-xl text-center mb-6 transition-all duration-300`;
+            box.classList.add('hidden'); // Clear previous state
+            setTimeout(() => {
+                box.classList.remove('hidden');
+                if (type === 'error') {
+                    box.classList.add('bg-red-900/80', 'text-red-200', 'border', 'border-red-700/50');
+                } else if (type === 'success') {
+                    box.classList.add('bg-green-900/80', 'text-green-200', 'border', 'border-green-700/50');
+                } else {
+                    box.classList.add('bg-blue-900/80', 'text-blue-200', 'border', 'border-blue-700/50');
+                }
+            }, 10);
+        };
+
+        // API call helper with exponential backoff
+        const callAPI = async (prompt, mimeType = "text/plain", schema = null) => {
+            const payload = { contents: [{ role: "user", parts: [{ text: prompt }] }] };
+            if (mimeType === "application/json" && schema) {
+                payload.generationConfig = { responseMimeType: mimeType, responseSchema: schema };
+            }
+
+            const maxRetries = 5;
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const response = await fetch(API_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!response.ok) throw new Error(`API error: ${response.status}`);
+                    return await response.json();
+                } catch (err) {
+                    if (i === maxRetries - 1) throw err;
+                    const backoffTime = Math.pow(2, i) * 1000 + Math.random() * 1000;
+                    console.warn(`API call failed. Retrying in ${backoffTime / 1000}s...`);
+                    await new Promise(resolve => setTimeout(resolve, backoffTime));
+                }
+            }
+        };
+
+        // --- Step 1 to 2: Extract sections from LaTeX ---
+        next1Btn.addEventListener('click', async () => {
+            const jobDescription = jobDescEl.value.trim();
+            const latexResume = latexResumeEl.value.trim();
+
+            if (!jobDescription || !latexResume) {
+                showMessage(messageBoxes[1], 'Please enter both the job description and your LaTeX resume.', 'error');
+                return;
+            }
+
+            // UI state: loading
+            next1Btn.disabled = true;
+            next1Btn.querySelector('#button-text-1').textContent = 'Extracting Sections...';
+            next1Btn.querySelector('#loading-spinner-1').classList.remove('hidden');
+            showMessage(messageBoxes[1], 'Analyzing your resume and extracting sections...', 'info');
+
+            originalLatexCode = latexResume;
+
+            try {
+                const schema = {
+                    type: "ARRAY",
+                    items: {
+                        type: "OBJECT",
+                        properties: {
+                            "sectionName": { "type": "STRING" },
+                            "content": { "type": "STRING" }
+                        },
+                        "propertyOrdering": ["sectionName", "content"]
+                    }
+                };
+
+                const prompt = `
+                I need you to extract specific sections from a LaTeX resume. The sections I want are "Projects", "Experience", "Achievements", and "Skills".
+
+                Your task is to parse the LaTeX code and return the content of these sections in a JSON array format. For each section, remove all LaTeX commands and simplify the content into a clean, easy-to-read plaintext format. Use bullet points (•) for lists and maintain clear section headings.
+
+                Example of how to clean and format content:
+                FROM:
+                \resumeSubHeadingListStart \resumeProject {Sudoku Solver...} {Developed a Sudoku solver...} \resumeItemListStart \item {Tools & Technologies...} \item {Successfully tested...} \resumeItemListEnd
+                TO:
+                Sudoku Solver
+                - Developed a Sudoku solver in Java that solves any given puzzle within seconds using a backtracking algorithm.
+                - Tools & Technologies Used: Java, Backtracking Algorithm, VS Code, Java Standard Libraries.
+                - Successfully tested on 100+ puzzles with 100% accuracy.
+
+                Each item in the final JSON array should be an object with two fields: "sectionName" and "content". The "content" field should contain the cleaned, plaintext version.
+
+                Example Output:
+                [
+                    { "sectionName": "Projects", "content": "..." },
+                    { "sectionName": "Skills", "content": "..." },
+                    { "sectionName": "Achievements", "content": "..." }
+                ]
+
+                If a section is not found, do not include it in the output. Do not include any text outside the JSON. The JSON should be valid and parsable.
+
+                ---
+                LaTeX Resume:
+                ${latexResume}
+                `;
+
+                const result = await callAPI(prompt, "application/json", schema);
+                const extractedData = JSON.parse(result.candidates[0].content.parts[0].text);
+
+                extractedSectionsContainer.innerHTML = ''; // Clear previous content
+                sectionStatus = {}; // Reset section status for page 2
+                extractedData.forEach((section, index) => {
+                    const sectionId = section.sectionName.toLowerCase().replace(/\s/g, '-');
+                    const div = document.createElement('div');
+                    div.className = "section-card p-6 rounded-2xl space-y-4";
+                    div.innerHTML = `
+                        <label for="${sectionId}-area" class="block text-lg font-semibold text-gray-200">${section.sectionName}</label>
+                        <div class="relative">
+                            <textarea id="${sectionId}-area" rows="10" class="modern-input w-full p-4 rounded-xl text-gray-200 resize-none" data-section-id="${sectionId}">${section.content}</textarea>
+                            <button class="check-btn absolute top-3 right-3 px-3 py-1.5 text-white text-sm font-medium rounded-lg" data-section-id="${sectionId}">
+                                ✓ Check
+                            </button>
+                        </div>
+                    `;
+                    extractedSectionsContainer.appendChild(div);
+                    sectionStatus[sectionId] = false; // Initialize status to unchecked
+                });
+
+                // Add event listeners for the newly created check buttons on Page 2
+                document.querySelectorAll('#page-2 .check-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const sectionId = btn.dataset.sectionId;
+                        const textarea = document.getElementById(`${sectionId}-area`);
+                        if (textarea.value.trim()) {
+                            sectionStatus[sectionId] = true;
+                            textarea.classList.add('input-checked');
+                        }
+                        updateNextButtonState2();
+                    });
+                });
+                
+                // Add input listeners for Page 2 textareas
+                document.querySelectorAll('#page-2 textarea').forEach(textarea => {
+                    textarea.addEventListener('input', () => {
+                        const sectionId = textarea.dataset.sectionId;
+                        if (textarea.value.trim() === '') {
+                             sectionStatus[sectionId] = false;
+                             textarea.classList.remove('input-checked');
+                        }
+                        updateNextButtonState2();
+                    });
+                });
+
+                navigateToPage(2);
+                updateNextButtonState2(); // Initial state for Page 2 button
+                showMessage(messageBoxes[2], 'Sections extracted successfully! Review and edit them as needed.', 'success');
+
+            } catch (err) {
+                console.error("Extraction error:", err);
+                showMessage(messageBoxes[1], 'Failed to extract sections. Please check your LaTeX code format and try again.', 'error');
+            } finally {
+                // UI state: ready
+                next1Btn.disabled = false;
+                next1Btn.querySelector('#button-text-1').textContent = 'Continue to Next Step';
+                next1Btn.querySelector('#loading-spinner-1').classList.add('hidden');
+            }
+        });
+        
+        
+        // --- Step 2 to 3: Optimize sections with JD ---
+        next2Btn.addEventListener('click', async () => {
+            const jobDescription = jobDescEl.value.trim();
+            const editedSections = Array.from(extractedSectionsContainer.querySelectorAll('textarea')).map(textarea => {
+                return { sectionName: textarea.id.replace('-area', ''), content: textarea.value };
+            });
+
+            // UI state: loading
+            next2Btn.disabled = true;
+            next2Btn.classList.remove('btn-primary');
+            next2Btn.classList.add('btn-secondary');
+            next2Btn.querySelector('#button-text-2').textContent = 'Optimizing...';
+            next2Btn.querySelector('#loading-spinner-2').classList.remove('hidden');
+            showMessage(messageBoxes[2], 'AI is optimizing your content for maximum ATS compatibility...', 'info');
+
+            try {
+                const prompt = `
+                You are an expert resume writer. I need you to optimize the following resume sections for a specific job description.
+
+                ---
+                Job Description:
+                ${jobDescription}
+                ---
+
+                ---
+                Resume Sections to Optimize:
+                ${JSON.stringify(editedSections, null, 2)}
+                ---
+
+                Your task is to take the content of these sections and rewrite them to incorporate the most relevant keywords from the job description and make achievements more quantifiable. Do not add any new sections. Do not include any conversational text or formatting. The output should be a single, combined block of text representing the updated content for these sections, with each section clearly labeled.
+
+                Example Output:
+                Projects:
+                - Developed a full-stack e-commerce platform using React and Node.js...
+                Experience:
+                - Managed a team of 5 engineers to deliver 3 key projects on time...
+                `;
+
+                const result = await callAPI(prompt);
+                const optimizedText = result.candidates[0].content.parts[0].text;
+                optimizedContentEl.value = optimizedText;
+                
+                navigateToPage(3);
+                showMessage(messageBoxes[3], 'Content optimized successfully! Review the AI-enhanced sections.', 'success');
+            
+            } catch (err) {
+                console.error("Optimization error:", err);
+                showMessage(messageBoxes[2], 'Failed to optimize content. Please try again.', 'error');
+            } finally {
+                // UI state: ready
+                next2Btn.disabled = false;
+                next2Btn.querySelector('#button-text-2').textContent = 'Optimize Content';
+                next2Btn.querySelector('#loading-spinner-2').classList.add('hidden');
+            }
+        });
+
+        // --- Step 3 to 4: Merge optimized content back into LaTeX ---
+        next3Btn.addEventListener('click', async () => {
+            const updatedContent = optimizedContentEl.value.trim();
+
+            // UI state: loading
+            next3Btn.disabled = true;
+            next3Btn.classList.remove('btn-primary');
+            next3Btn.classList.add('btn-secondary');
+            next3Btn.querySelector('#button-text-3').textContent = 'Generating...';
+            next3Btn.querySelector('#loading-spinner-3').classList.remove('hidden');
+            showMessage(messageBoxes[3], 'Merging optimized content back into your LaTeX resume...', 'info');
+
+            try {
+                const prompt = `
+                I have a complete LaTeX resume and a block of updated content for some of its sections. Your task is to seamlessly merge the new content into the original LaTeX code.
+
+                For each section in the updated content, locate the corresponding section in the LaTeX code and replace the old content with the new content. Be extremely careful to preserve all LaTeX commands, formatting, and sections that are NOT being updated. Do not add any new lines or conversational text. The final output must be a single, complete, and valid LaTeX file.
+
+                ---
+                Original LaTeX Code:
+                ${originalLatexCode}
+                ---
+
+                ---
+                Updated Content (with section names):
+                ${updatedContent}
+                ---
+                `;
+
+                const result = await callAPI(prompt);
+                const finalLatex = result.candidates[0].content.parts[0].text;
+                finalResumeEl.value = finalLatex;
+
+                navigateToPage(4);
+                showMessage(messageBoxes[4], 'Your optimized resume is ready! Copy the LaTeX code below.', 'success');
+            
+            } catch (err) {
+                console.error("Merge error:", err);
+                showMessage(messageBoxes[3], 'Failed to merge content. Please try again.', 'error');
+            } finally {
+                // UI state: ready
+                next3Btn.disabled = false;
+                next3Btn.querySelector('#button-text-3').textContent = 'Generate Final Resume';
+                next3Btn.querySelector('#loading-spinner-3').classList.add('hidden');
+            }
+        });
+        
+        // --- Navigation Buttons ---
+        back2Btn.addEventListener('click', () => {
+            inputStatus.jobDesc = false;
+            inputStatus.latex = false;
+            jobDescEl.classList.remove('input-checked');
+            latexResumeEl.classList.remove('input-checked');
+            updateNextButtonState1();
+            navigateToPage(1);
+        });
+
+        back3Btn.addEventListener('click', () => navigateToPage(2));
+        back4Btn.addEventListener('click', () => {
+            // Reset all values and go back to page 1
+            jobDescEl.value = '';
+            latexResumeEl.value = '';
+            optimizedContentEl.value = '';
+            finalResumeEl.value = '';
+            extractedSectionsContainer.innerHTML = '';
+            inputStatus.jobDesc = false;
+            inputStatus.latex = false;
+            updateNextButtonState1();
+            navigateToPage(1);
+        });
+
+        // --- Copy Button ---
+        copyBtn.addEventListener('click', () => {
+            if (finalResumeEl.value.trim()) {
+                finalResumeEl.select();
+                try {
+                    document.execCommand('copy');
+                    showMessage(messageBoxes[4], 'LaTeX code copied to clipboard successfully!', 'success');
+                } catch (err) {
+                    showMessage(messageBoxes[4], 'Failed to copy. Please select and copy the text manually.', 'error');
+                }
+            }
+        });
+        
+        // Event listener for the check button on Page 3
+        checkOptimizedBtn.addEventListener('click', () => {
+            if (optimizedContentEl.value.trim()) {
+                optimizedContentEl.classList.add('input-checked');
+                next3Btn.disabled = false;
+                next3Btn.classList.remove('btn-secondary');
+                next3Btn.classList.add('btn-primary');
+            }
+        });
+
+
+        // Initial state update
+        updateNextButtonState1();
+    });
+</script>
+
+</body>
+</html>
